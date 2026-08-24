@@ -1,0 +1,581 @@
+/* ============================================================
+   Portfólio Pessoal - Natanael da Paz Machado
+   Arquivo de estilos (CSS3 puro, sem frameworks)
+   ============================================================ */
+
+/* ---------- Reset básico ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* largura inclui borda e padding */
+}
+
+/* Rolagem suave ao clicar nos links do menu.
+   O scroll-padding-top evita que o menu fixo cubra o título da seção. */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+/* ---------- Variáveis de cor: TEMA ESCURO (padrão) ---------- */
+:root {
+    --fundo: #0f1420;
+    --fundo-alt: #161c2b;
+    --cartao: #1b2233;
+    --texto: #e7ecf5;
+    --texto-suave: #a7b0c4;
+    --destaque: #ff5a3c;      /* laranja/vermelho (vibe rock/tech) */
+    --destaque-2: #ffb347;
+    --borda: #2a3348;
+    --sombra: rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Variáveis de cor: TEMA CLARO ----------
+   A classe .tema-claro é adicionada ao <body> pelo JavaScript */
+body.tema-claro {
+    --fundo: #f4f6fb;
+    --fundo-alt: #e9edf6;
+    --cartao: #ffffff;
+    --texto: #1a2233;
+    --texto-suave: #566076;
+    --destaque: #e8452a;
+    --destaque-2: #f59e0b;
+    --borda: #d5dbe8;
+    --sombra: rgba(20, 30, 60, 0.12);
+}
+
+/* ---------- Estilos gerais ---------- */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--fundo);
+    color: var(--texto);
+    line-height: 1.6;
+    transition: background-color 0.3s, color 0.3s; /* transição suave ao trocar tema */
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* ---------- Cabeçalho e menu de navegação ---------- */
+.cabecalho {
+    position: sticky;   /* menu fixo no topo ao rolar a página */
+    top: 0;
+    z-index: 100;
+    background-color: var(--fundo-alt);
+    border-bottom: 1px solid var(--borda);
+    box-shadow: 0 2px 10px var(--sombra);
+}
+
+.navbar {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 14px 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--texto);
+    text-decoration: none;
+}
+.logo span {
+    color: var(--destaque);
+}
+
+.menu {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.link-menu {
+    color: var(--texto-suave);
+    text-decoration: none;
+    font-weight: 500;
+    padding: 8px 12px;
+    border-radius: 8px;
+    transition: color 0.2s, background-color 0.2s;
+}
+.link-menu:hover {
+    color: var(--texto);
+    background-color: var(--cartao);
+}
+
+/* Botão de troca de tema */
+.btn-tema {
+    background: none;
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1.1rem;
+    padding: 6px 10px;
+    line-height: 1;
+}
+
+/* Botão "hambúrguer" (aparece apenas no celular) */
+.btn-menu {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 6px;
+}
+.btn-menu span {
+    width: 26px;
+    height: 3px;
+    background-color: var(--texto);
+    border-radius: 3px;
+}
+
+/* ---------- Seções ---------- */
+.secao {
+    padding: 70px 0;
+}
+.secao-alt {
+    background-color: var(--fundo-alt);
+}
+
+.titulo-secao {
+    font-size: 2rem;
+    margin-bottom: 24px;
+    position: relative;
+    padding-bottom: 10px;
+}
+/* Linha decorativa abaixo do título */
+.titulo-secao::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, var(--destaque), var(--destaque-2));
+    border-radius: 4px;
+}
+
+.subtitulo {
+    margin: 24px 0 12px;
+    font-size: 1.2rem;
+    color: var(--destaque);
+}
+
+.intro-secao {
+    color: var(--texto-suave);
+    margin-bottom: 24px;
+}
+
+/* ---------- Hero (apresentação) ---------- */
+.hero {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 50px;
+    flex-wrap: wrap;
+}
+.avatar {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--destaque), var(--destaque-2));
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2.6rem;
+    font-weight: 700;
+    box-shadow: 0 8px 24px var(--sombra);
+    flex-shrink: 0;
+}
+.ola {
+    color: var(--texto-suave);
+    font-size: 1.1rem;
+}
+.hero-texto h1 {
+    font-size: 2.4rem;
+    margin: 4px 0;
+}
+.cargo {
+    color: var(--destaque);
+    font-weight: 600;
+    margin-bottom: 18px;
+}
+.hero-botoes {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+/* ---------- Botões ---------- */
+.botao {
+    display: inline-block;
+    padding: 11px 22px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-weight: 600;
+    cursor: pointer;
+    border: none;
+    font-size: 1rem;
+    transition: transform 0.15s, opacity 0.2s;
+}
+.botao:hover {
+    transform: translateY(-2px);
+    opacity: 0.92;
+}
+.botao-primario {
+    background: linear-gradient(135deg, var(--destaque), var(--destaque-2));
+    color: #fff;
+}
+.botao-secundario {
+    background-color: transparent;
+    color: var(--texto);
+    border: 1px solid var(--borda);
+}
+
+/* ---------- Cartões ---------- */
+.cartao {
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 28px;
+    box-shadow: 0 4px 18px var(--sombra);
+}
+.cartao p {
+    margin-bottom: 14px;
+    color: var(--texto-suave);
+}
+.cartao strong {
+    color: var(--texto);
+}
+
+/* Etiquetas de hobbies */
+.tags {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.tags li {
+    background-color: var(--fundo-alt);
+    border: 1px solid var(--borda);
+    padding: 7px 14px;
+    border-radius: 20px;
+    font-size: 0.95rem;
+}
+
+/* ---------- Linha do tempo (Formação) ---------- */
+.timeline {
+    border-left: 3px solid var(--borda);
+    padding-left: 24px;
+    margin-left: 8px;
+}
+.item-timeline {
+    position: relative;
+    margin-bottom: 26px;
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 18px 20px;
+    box-shadow: 0 4px 14px var(--sombra);
+}
+/* Bolinha na linha do tempo */
+.item-timeline::before {
+    content: "";
+    position: absolute;
+    left: -33px;
+    top: 22px;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--destaque);
+    border: 3px solid var(--fundo);
+}
+.periodo {
+    display: inline-block;
+    background-color: var(--fundo-alt);
+    color: var(--destaque);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 6px;
+    margin-bottom: 6px;
+}
+.item-timeline h3 {
+    font-size: 1.15rem;
+}
+.instituicao {
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+    margin-bottom: 4px;
+}
+.item-timeline p {
+    color: var(--texto-suave);
+}
+
+/* ---------- Idiomas ---------- */
+.idiomas {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+.idioma {
+    flex: 1;
+    min-width: 220px;
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 12px;
+    padding: 16px 18px;
+}
+.idioma span {
+    font-weight: 600;
+}
+.idioma small {
+    color: var(--texto-suave);
+    display: block;
+    margin-bottom: 8px;
+}
+.barra {
+    background-color: var(--fundo-alt);
+    border-radius: 10px;
+    height: 8px;
+    overflow: hidden;
+}
+.barra-nivel {
+    height: 100%;
+    background: linear-gradient(90deg, var(--destaque), var(--destaque-2));
+}
+
+/* ---------- Portfólio (grade de projetos) ---------- */
+.grade-projetos {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 22px;
+}
+.projeto {
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px var(--sombra);
+    transition: transform 0.2s;
+    display: flex;
+    flex-direction: column;
+}
+.projeto:hover {
+    transform: translateY(-4px);
+}
+.projeto-topo {
+    background: linear-gradient(135deg, var(--destaque), var(--destaque-2));
+    font-size: 2.6rem;
+    text-align: center;
+    padding: 22px;
+}
+.projeto-corpo {
+    padding: 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    flex: 1;
+}
+.projeto-corpo p {
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+    flex: 1;
+}
+.etiqueta {
+    align-self: flex-start;
+    background-color: var(--fundo-alt);
+    border: 1px solid var(--borda);
+    color: var(--destaque);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 3px 10px;
+    border-radius: 6px;
+}
+.link-projeto {
+    color: var(--destaque);
+    text-decoration: none;
+    font-weight: 600;
+    margin-top: 4px;
+}
+.link-projeto:hover {
+    text-decoration: underline;
+}
+
+/* ---------- Contato ---------- */
+.area-contato {
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    gap: 30px;
+}
+.formulario {
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 14px;
+    padding: 26px;
+    box-shadow: 0 4px 18px var(--sombra);
+}
+.campo {
+    margin-bottom: 16px;
+    display: flex;
+    flex-direction: column;
+}
+.campo label {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+.campo input,
+.campo textarea {
+    background-color: var(--fundo);
+    border: 1px solid var(--borda);
+    border-radius: 8px;
+    padding: 11px 12px;
+    color: var(--texto);
+    font-size: 1rem;
+    font-family: inherit;
+    resize: vertical;
+}
+.campo input:focus,
+.campo textarea:focus {
+    outline: 2px solid var(--destaque);
+    border-color: var(--destaque);
+}
+/* Destaque de campo com erro (classe adicionada pelo JS) */
+.campo input.invalido,
+.campo textarea.invalido {
+    border-color: var(--destaque);
+    outline: 1px solid var(--destaque);
+}
+.erro {
+    color: var(--destaque);
+    font-size: 0.85rem;
+    margin-top: 5px;
+    min-height: 16px;
+}
+
+/* Canais de contato */
+.canais {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+.canal {
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 10px;
+    padding: 13px 16px;
+    text-decoration: none;
+    color: var(--texto);
+    font-weight: 500;
+    transition: border-color 0.2s, transform 0.15s;
+}
+.canal:hover {
+    border-color: var(--destaque);
+    transform: translateX(4px);
+}
+
+/* ---------- Rodapé ---------- */
+.rodape {
+    background-color: var(--fundo-alt);
+    border-top: 1px solid var(--borda);
+    text-align: center;
+    padding: 26px 20px;
+    color: var(--texto-suave);
+}
+.voltar-topo {
+    display: inline-block;
+    margin-top: 8px;
+    color: var(--destaque);
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* ---------- Modal de confirmação ---------- */
+.modal {
+    position: fixed;
+    inset: 0; /* cobre a tela toda */
+    background-color: rgba(0, 0, 0, 0.6);
+    display: none;           /* escondido por padrão; JS troca para flex */
+    align-items: center;
+    justify-content: center;
+    z-index: 200;
+    padding: 20px;
+}
+.modal.ativo {
+    display: flex;
+}
+.modal-conteudo {
+    background-color: var(--cartao);
+    border: 1px solid var(--borda);
+    border-radius: 16px;
+    padding: 34px;
+    text-align: center;
+    max-width: 380px;
+    width: 100%;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+.modal-icone {
+    font-size: 3rem;
+    margin-bottom: 10px;
+}
+.modal-conteudo h3 {
+    margin-bottom: 8px;
+}
+.modal-conteudo p {
+    color: var(--texto-suave);
+    margin-bottom: 20px;
+}
+
+/* ============================================================
+   RESPONSIVIDADE - ajustes para telas pequenas (celular/tablet)
+   ============================================================ */
+@media (max-width: 760px) {
+
+    /* Mostra o botão hambúrguer */
+    .btn-menu {
+        display: flex;
+    }
+
+    /* Menu vira uma coluna que abre/fecha (classe .aberto controlada pelo JS) */
+    .menu {
+        position: absolute;
+        top: 62px;
+        right: 0;
+        left: 0;
+        background-color: var(--fundo-alt);
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0;
+        padding: 10px 20px 20px;
+        border-bottom: 1px solid var(--borda);
+        box-shadow: 0 10px 20px var(--sombra);
+        display: none; /* escondido até clicar no hambúrguer */
+    }
+    .menu.aberto {
+        display: flex;
+    }
+    .link-menu {
+        padding: 12px 8px;
+        border-bottom: 1px solid var(--borda);
+    }
+
+    /* Contato passa a ter uma coluna só */
+    .area-contato {
+        grid-template-columns: 1fr;
+    }
+
+    .hero-texto h1 {
+        font-size: 1.9rem;
+    }
+    .titulo-secao {
+        font-size: 1.6rem;
+    }
+}

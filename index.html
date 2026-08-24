@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<!--
+  ============================================================
+  Portfólio Pessoal - Natanael da Paz Machado
+  Atividade Prática: Fundamentos da Programação Web (UNINTER)
+  Estrutura: Single Page Website com navegação por âncoras
+  Tecnologias: HTML5, CSS3 e JavaScript (sem frameworks)
+  ============================================================
+-->
+<html lang="pt-br">
+<head>
+    <!-- Metadados básicos da página -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="author" content="Natanael da Paz Machado">
+    <meta name="description" content="Portfólio pessoal de Natanael da Paz Machado - Analista de Suporte de TI e estudante de Análise e Desenvolvimento de Sistemas.">
+    <title>Natanael da Paz Machado | Portfólio</title>
+
+    <!-- Folha de estilos externa -->
+    <link rel="stylesheet" href="estilo.css">
+
+    <!-- Ícone simples (emoji) na aba do navegador -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+</head>
+
+<body>
+
+    <!-- ============================================================
+         CABEÇALHO E MENU DE NAVEGAÇÃO (fixo no topo, visível em todas as seções)
+         ============================================================ -->
+    <header class="cabecalho" id="topo">
+        <nav class="navbar">
+            <!-- Logo / nome do autor -->
+            <a href="#sobre" class="logo">Natanael<span>.dev</span></a>
+
+            <!-- Botão "hambúrguer" para abrir o menu no celular (controlado por JS) -->
+            <button class="btn-menu" id="btnMenu" aria-label="Abrir menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+
+            <!-- Lista de links do menu (âncoras para as seções) -->
+            <ul class="menu" id="menu">
+                <li><a href="#sobre" class="link-menu">Sobre mim</a></li>
+                <li><a href="#formacao" class="link-menu">Formação</a></li>
+                <li><a href="#portfolio" class="link-menu">Portfólio</a></li>
+                <li><a href="#contato" class="link-menu">Contato</a></li>
+                <!-- Botão que alterna entre tema claro e escuro (controlado por JS) -->
+                <li>
+                    <button class="btn-tema" id="btnTema" aria-label="Alternar tema claro/escuro">
+                        <span id="iconeTema">🌙</span>
+                    </button>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- ============================================================
+         SEÇÃO 1 - SOBRE MIM
+         ============================================================ -->
+    <section id="sobre" class="secao">
+        <div class="container">
+
+            <!-- Área de destaque (apresentação inicial) -->
+            <div class="hero">
+                <!-- Avatar com as iniciais (no lugar de uma foto) -->
+                <div class="avatar" aria-hidden="true">NM</div>
+                <div class="hero-texto">
+                    <p class="ola">Olá, eu sou o</p>
+                    <h1>Natanael da Paz Machado</h1>
+                    <p class="cargo">Analista de Suporte de TI &nbsp;•&nbsp; Estudante de ADS</p>
+                    <!-- Botões de ação rápida -->
+                    <div class="hero-botoes">
+                        <a href="#contato" class="botao botao-primario">Fale comigo</a>
+                        <a href="#portfolio" class="botao botao-secundario">Ver projetos</a>
+                    </div>
+                </div>
+            </div>
+
+            <h2 class="titulo-secao">Sobre mim</h2>
+
+            <div class="cartao">
+                <p>
+                    Meu nome é Natanael e trabalho como <strong>Analista de Suporte de TI</strong>.
+                    Gosto bastante da área de tecnologia, principalmente de resolver problemas,
+                    aprender ferramentas novas e entender como as coisas funcionam.
+                </p>
+                <p>
+                    Fora do trabalho, gosto de motos, tecnologia, música — principalmente rock/metal
+                    e também hip-hop —, jogos e de mexer em projetos pessoais no computador. Também
+                    gosto de aprender coisas novas e estou sempre buscando evoluir tanto profissional
+                    quanto pessoalmente.
+                </p>
+                <p>
+                    No dia a dia, sou uma pessoa mais tranquila, curiosa e gosto bastante de ajudar
+                    quando alguém precisa.
+                </p>
+
+                <!-- Lista de hobbies/interesses em formato de "etiquetas" -->
+                <h3 class="subtitulo">Hobbies &amp; interesses</h3>
+                <ul class="tags">
+                    <li>🏍️ Motos</li>
+                    <li>💻 Tecnologia</li>
+                    <li>🎸 Rock / Metal</li>
+                    <li>🎧 Hip-Hop</li>
+                    <li>🎮 Jogos</li>
+                    <li>🛠️ Projetos pessoais</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SEÇÃO 2 - FORMAÇÃO
+         ============================================================ -->
+    <section id="formacao" class="secao secao-alt">
+        <div class="container">
+            <h2 class="titulo-secao">Formação</h2>
+
+            <!-- Linha do tempo com a formação acadêmica e cursos -->
+            <div class="timeline">
+
+                <div class="item-timeline">
+                    <span class="periodo">2026 — 2028 (em andamento)</span>
+                    <h3>Análise e Desenvolvimento de Sistemas (ADS)</h3>
+                    <p class="instituicao">UNINTER — Centro Universitário Internacional</p>
+                    <p>Graduação iniciada em janeiro de 2026, com previsão de conclusão em 2028.</p>
+                </div>
+
+                <div class="item-timeline">
+                    <span class="periodo">2022</span>
+                    <h3>Analista de Suporte II</h3>
+                    <p class="instituicao">Curso livre — 30 horas</p>
+                    <p>Aprofundamento em atendimento e suporte técnico de TI.</p>
+                </div>
+
+                <div class="item-timeline">
+                    <span class="periodo">2022</span>
+                    <h3>Analista de Suporte I</h3>
+                    <p class="instituicao">Curso livre — 30 horas</p>
+                    <p>Fundamentos de suporte técnico e resolução de problemas.</p>
+                </div>
+
+            </div>
+
+            <!-- Bloco de idiomas -->
+            <h3 class="subtitulo">Idiomas</h3>
+            <div class="idiomas">
+                <div class="idioma">
+                    <span>Português</span>
+                    <small>Nativo</small>
+                    <!-- Barra visual de nível -->
+                    <div class="barra"><div class="barra-nivel" style="width:100%"></div></div>
+                </div>
+                <div class="idioma">
+                    <span>Inglês</span>
+                    <small>Intermediário</small>
+                    <div class="barra"><div class="barra-nivel" style="width:60%"></div></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SEÇÃO 3 - PORTFÓLIO
+         ============================================================ -->
+    <section id="portfolio" class="secao">
+        <div class="container">
+            <h2 class="titulo-secao">Portfólio</h2>
+            <p class="intro-secao">Alguns projetos e trabalhos que já desenvolvi:</p>
+
+            <!-- Grade de cartões de projetos -->
+            <div class="grade-projetos">
+
+                <article class="projeto">
+                    <div class="projeto-topo">🐍</div>
+                    <div class="projeto-corpo">
+                        <h3>Automação de Folha de Pagamento</h3>
+                        <p>Script em Python que automatiza tarefas do processo de folha (Stampa),
+                           reduzindo trabalho manual e erros.</p>
+                        <span class="etiqueta">Python</span>
+                        <a href="https://github.com/natanaeldapaz1990-jpg" target="_blank" rel="noopener" class="link-projeto">Ver no GitHub →</a>
+                    </div>
+                </article>
+
+                <article class="projeto">
+                    <div class="projeto-topo">💾</div>
+                    <div class="projeto-corpo">
+                        <h3>Automações e Backup</h3>
+                        <p>Conjunto de automações em Python para rotinas de backup e tarefas
+                           repetitivas do dia a dia de suporte.</p>
+                        <span class="etiqueta">Python</span>
+                        <a href="https://github.com/natanaeldapaz1990-jpg" target="_blank" rel="noopener" class="link-projeto">Ver no GitHub →</a>
+                    </div>
+                </article>
+
+                <article class="projeto">
+                    <div class="projeto-topo">🗄️</div>
+                    <div class="projeto-corpo">
+                        <h3>Banco de Dados Relacional</h3>
+                        <p>Trabalho acadêmico (UNINTER): modelagem MER e implementação em SQL
+                           de um sistema de Ordens de Serviço no MySQL.</p>
+                        <span class="etiqueta">SQL / MySQL</span>
+                        <a href="https://github.com/natanaeldapaz1990-jpg" target="_blank" rel="noopener" class="link-projeto">Ver no GitHub →</a>
+                    </div>
+                </article>
+
+                <article class="projeto">
+                    <div class="projeto-topo">🌐</div>
+                    <div class="projeto-corpo">
+                        <h3>Portfólio Pessoal</h3>
+                        <p>Este site! Desenvolvido do zero em HTML5, CSS3 e JavaScript puro,
+                           com tema claro/escuro e formulário validado.</p>
+                        <span class="etiqueta">HTML / CSS / JS</span>
+                        <a href="https://github.com/natanaeldapaz1990-jpg" target="_blank" rel="noopener" class="link-projeto">Ver no GitHub →</a>
+                    </div>
+                </article>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         SEÇÃO 4 - CONTATO (com formulário validado por JavaScript)
+         ============================================================ -->
+    <section id="contato" class="secao secao-alt">
+        <div class="container">
+            <h2 class="titulo-secao">Contato</h2>
+            <p class="intro-secao">Quer conversar? Preencha o formulário ou use meus canais abaixo.</p>
+
+            <div class="area-contato">
+
+                <!-- Formulário: a validação e o "envio" são feitos no script.js -->
+                <form class="formulario" id="formContato" novalidate>
+                    <div class="campo">
+                        <label for="nome">Nome</label>
+                        <input type="text" id="nome" name="nome" placeholder="Seu nome">
+                        <small class="erro" id="erroNome"></small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="email">E-mail</label>
+                        <input type="email" id="email" name="email" placeholder="voce@exemplo.com">
+                        <small class="erro" id="erroEmail"></small>
+                    </div>
+
+                    <div class="campo">
+                        <label for="mensagem">Mensagem</label>
+                        <textarea id="mensagem" name="mensagem" rows="5" placeholder="Escreva sua mensagem..."></textarea>
+                        <small class="erro" id="erroMensagem"></small>
+                    </div>
+
+                    <button type="submit" class="botao botao-primario">Enviar mensagem</button>
+                </form>
+
+                <!-- Canais de contato diretos -->
+                <div class="canais">
+                    <h3 class="subtitulo">Meus canais</h3>
+                    <a href="mailto:natanaeldapaz1990@gmail.com" class="canal">📧 natanaeldapaz1990@gmail.com</a>
+                    <a href="https://www.linkedin.com/in/natanael-da-paz-machado-423738109/" target="_blank" rel="noopener" class="canal">💼 LinkedIn</a>
+                    <a href="https://github.com/natanaeldapaz1990-jpg" target="_blank" rel="noopener" class="canal">🐙 GitHub</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============================================================
+         RODAPÉ
+         ============================================================ -->
+    <footer class="rodape">
+        <p>© <span id="ano"></span> Natanael da Paz Machado — Desenvolvido com HTML, CSS e JavaScript.</p>
+        <a href="#topo" class="voltar-topo">↑ Voltar ao topo</a>
+    </footer>
+
+    <!-- ============================================================
+         MODAL (caixa de confirmação exibida após "enviar" o formulário)
+         ============================================================ -->
+    <div class="modal" id="modal" aria-hidden="true">
+        <div class="modal-conteudo">
+            <div class="modal-icone">✅</div>
+            <h3>Mensagem enviada com sucesso!</h3>
+            <p>Obrigado pelo contato. Responderei assim que possível.</p>
+            <button class="botao botao-primario" id="fecharModal">Fechar</button>
+        </div>
+    </div>
+
+    <!-- Script externo com toda a interação em JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
